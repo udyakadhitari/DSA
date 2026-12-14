@@ -2,9 +2,14 @@ class Solution {
 public:
     ListNode* deleteMiddle(ListNode* head) {
 
-        if (head == NULL || head->next == NULL)
-            return NULL;
+        if(head==nullptr) return head;
+        if(head->next==nullptr) return nullptr;
+        if(head->next->next==nullptr){
+           head->next = nullptr;
+           return head;
+        }
 
+       
         ListNode* slow = head;
         ListNode* fast = head;
         ListNode* prev = NULL;
