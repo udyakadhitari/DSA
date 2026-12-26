@@ -1,12 +1,16 @@
 class Solution {
 public:
     int minBitFlips(int start, int goal) {
-        int xorVal = start ^ goal;
-        int flips = 0;
-        while (xorVal) {
-            xorVal &= (xorVal - 1);
-            flips++;
+
+        int a = start ^ goal;
+        int count = 0;
+
+        while(a > 0)
+        {
+            a = a & (a-1);
+            count++;
         }
-        return flips;
+        
+        return count;
     }
 };
